@@ -1,0 +1,9 @@
+it.videoispezioni.sonarmitebtx.app-pngs-0 C:\Users\Andrea\git\rilievo-gps\app\build\generated\res\pngs\debug
+it.videoispezioni.sonarmitebtx.app-resValues-1 C:\Users\Andrea\git\rilievo-gps\app\build\generated\res\resValues\debug
+it.videoispezioni.sonarmitebtx.app-updated_navigation_xml-2 C:\Users\Andrea\git\rilievo-gps\app\build\generated\updated_navigation_xml\debug
+it.videoispezioni.sonarmitebtx.app-packageDebugResources-3 C:\Users\Andrea\git\rilievo-gps\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+it.videoispezioni.sonarmitebtx.app-packageDebugResources-4 C:\Users\Andrea\git\rilievo-gps\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+it.videoispezioni.sonarmitebtx.app-debug-5 C:\Users\Andrea\git\rilievo-gps\app\build\intermediates\merged_res\debug\mergeDebugResources
+it.videoispezioni.sonarmitebtx.app-debug-6 C:\Users\Andrea\git\rilievo-gps\app\src\debug\res
+it.videoispezioni.sonarmitebtx.app-main-7 C:\Users\Andrea\git\rilievo-gps\app\src\main\res
+gradleHome-0 C:\Users\Andrea\.gradle

@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg"
+        app:title="SonarMite BTX"
+        app:titleTextColor="@color/text"
+        app:subtitle="GPS · Sonar · Batimetria · Log · Export"
+        app:subtitleTextColor="@color/muted" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="9dp"
+        android:paddingEnd="9dp"
+        android:paddingBottom="6dp">
+        <TextView android:id="@+id/chipBt" style="@style/_Chip" android:text="BT" />
+        <TextView android:id="@+id/chipSonar" style="@style/_Chip" android:text="Sonar" />
+        <TextView android:id="@+id/chipGps" style="@style/_Chip" android:text="GPS" />
+        <TextView android:id="@+id/chipRtk" style="@style/_Chip" android:text="RTK" />
+        <TextView android:id="@+id/chipLog" style="@style/_Chip" android:text="Log" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- HOME / dashboard -->
+        <ScrollView
+            android:id="@+id/pageHome"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Schermata principale" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Scegli il tipo di rilievo. Le connessioni restano attive quando passi da una sezione all'altra."
+                            android:textColor="@color/muted"
+                            android:textSize="13sp" />
+
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp">
+                            <Button android:id="@+id/homeGpsButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="72dp" android:layout_marginEnd="6dp" android:text="GPS" />
+                            <Button android:id="@+id/homeSonarButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="72dp" android:layout_marginStart="6dp" android:text="SONAR" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">
+                            <Button android:id="@+id/homeBathyButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="72dp" android:layout_marginEnd="6dp" android:text="BATIMETRIA" />
+                            <Button android:id="@+id/homeLogButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="72dp" android:layout_marginStart="6dp" android:text="LOG" />
+                        </LinearLayout>
+                        <Button
+                            android:id="@+id/homeExportButton"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp"
+                            android:layout_marginTop="10dp"
+                            android:text="ESPORTA" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- GPS -->
+        <ScrollView
+            android:id="@+id/pageGps"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:fillViewport="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Mappa GPS offline" />
+                        <it.videoispezioni.sonarmitebtx.ui.MapPlotView
+                            android:id="@+id/gpsMapView"
+                            android:layout_width="match_parent"
+                            android:layout_height="300dp" />
+                        <TextView
+                            android:id="@+id/gpsMetricText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_console"
+                            android:padding="8dp"
+                            android:text="EPSG:25832 --   h ell. --"
+                            android:textColor="@color/text"
+                            android:textSize="12sp"
+                            android:fontFamily="monospace" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Mappa: allarga/stringi con due dita per zoom, trascina con un dito per spostarti."
+                            android:textColor="@color/muted"
+                            android:textSize="11sp" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+                            <Button android:id="@+id/gpsMarkButton" android:layout_width="0dp" android:layout_weight="1.2" android:layout_height="wrap_content" android:layout_marginEnd="3dp" android:text="Marca GPS" />
+                            <Button android:id="@+id/gpsFitMapButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:layout_marginEnd="3dp" android:text="Auto-fit" />
+                            <Button android:id="@+id/gpsClearMapButton" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:text="Pulisci" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Rover GNSS / SPS882" />
+                        <Spinner android:id="@+id/gpsDeviceSpinner" android:layout_width="match_parent" android:layout_height="46dp" android:background="@drawable/bg_console" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                            <Button android:id="@+id/gpsConnectButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Connetti GPS" />
+                            <Button android:id="@+id/gpsDisconnectButton" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Disconnetti" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/gpsStatusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="GPS non connesso" android:textColor="@color/muted" android:textSize="12sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Correzioni RTK / NTRIP" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:hint="Host / IP">
+                                <com.google.android.material.textfield.TextInputEditText android:id="@+id/ntripHostEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="192.168.1.20" android:inputType="text" android:singleLine="true" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:hint="Porta">
+                                <com.google.android.material.textfield.TextInputEditText android:id="@+id/ntripPortEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2101" android:inputType="number" android:singleLine="true" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </LinearLayout>
+                        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Mountpoint">
+                            <com.google.android.material.textfield.TextInputEditText android:id="@+id/ntripMountEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CMRx" android:inputType="text" android:singleLine="true" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:hint="User opz.">
+                                <com.google.android.material.textfield.TextInputEditText android:id="@+id/ntripUserEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:singleLine="true" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:hint="Password opz.">
+                                <com.google.android.material.textfield.TextInputEditText android:id="@+id/ntripPasswordEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:singleLine="true" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </LinearLayout>
+                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/sendGgaSwitch" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Invia GGA al caster" android:textColor="@color/text" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                            <Button android:id="@+id/ntripConnectButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Connetti RTK" />
+                            <Button android:id="@+id/ntripDisconnectButton" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Disconnetti" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/ntripStatusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="NTRIP non connesso" android:textColor="#FFD54F" android:textSize="12sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- SONAR -->
+        <ScrollView
+            android:id="@+id/pageSonar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:fillViewport="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Grafico SonarMite" />
+                        <it.videoispezioni.sonarmitebtx.ui.DepthGraphView android:id="@+id/depthGraph" android:layout_width="match_parent" android:layout_height="260dp" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="10dp">
+                            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_hud_inner" android:padding="12dp" android:layout_marginEnd="6dp">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PROFONDITÀ" android:textColor="@color/muted" android:textSize="11sp" />
+                                <TextView android:id="@+id/depthText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-- m" android:textColor="@color/depth" android:textSize="42sp" android:textStyle="bold" />
+                                <TextView android:id="@+id/depthSubText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="QA -- Batt --" android:textColor="@color/muted" android:textSize="12sp" />
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/bg_hud_inner" android:padding="12dp" android:layout_marginStart="6dp">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="STATO" android:textColor="@color/muted" android:textSize="11sp" />
+                                <TextView android:id="@+id/ageText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Sonar -- GGA --" android:textColor="@color/text" android:textSize="13sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Bluetooth Sonar" />
+                        <Button android:id="@+id/refreshButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Aggiorna dispositivi associati" />
+                        <Spinner android:id="@+id/sonarDeviceSpinner" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp" android:background="@drawable/bg_console" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                            <Button android:id="@+id/sonarConnectButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Connetti sonar" />
+                            <Button android:id="@+id/sonarDisconnectButton" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Disconnetti" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/sonarStatusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Sonar non connesso" android:textColor="@color/muted" android:textSize="12sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Comandi SonarMite" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                            <Button android:id="@+id/formatButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="3dp" android:text="Format+" />
+                            <Button android:id="@+id/svDownButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:layout_marginEnd="3dp" android:text="SV-" />
+                            <Button android:id="@+id/svUpButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:text="SV+" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                            <Button android:id="@+id/versionButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="3dp" android:text="Version" />
+                            <Button android:id="@+id/resetButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:text="Reset" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- BATIMETRIA -->
+        <ScrollView
+            android:id="@+id/pageBathymetry"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:fillViewport="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Mappa batimetrica offline" />
+                        <it.videoispezioni.sonarmitebtx.ui.MapPlotView android:id="@+id/bathyMapView" android:layout_width="match_parent" android:layout_height="320dp" />
+                        <TextView android:id="@+id/bathyMetricText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_console" android:padding="8dp" android:text="EPSG:25832 --" android:textColor="@color/text" android:textSize="12sp" android:fontFamily="monospace" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Mappa: pinch zoom con due dita, pan con un dito." android:textColor="@color/muted" android:textSize="11sp" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+                            <Button android:id="@+id/bathyFitMapButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Auto-fit" />
+                            <Button android:id="@+id/bathyClearMapButton" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Pulisci mappa" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Stato batimetria" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+                            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_hud_inner" android:padding="12dp" android:layout_marginEnd="6dp">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GNSS" android:textColor="@color/muted" android:textSize="11sp" />
+                                <TextView android:id="@+id/fixChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="@drawable/bg_chip" android:backgroundTint="@color/fix_none" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="6dp" android:paddingBottom="6dp" android:text="Fix --" android:textColor="@color/black" android:textStyle="bold" android:textSize="17sp" />
+                                <TextView android:id="@+id/gnssSubText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Sat -- HDOP --" android:textColor="@color/muted" android:textSize="12sp" />
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/bg_hud_inner" android:padding="12dp" android:layout_marginStart="6dp">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="FONDALE" android:textColor="@color/muted" android:textSize="11sp" />
+                                <TextView android:id="@+id/bottomText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Fondo h ell. -- m" android:textColor="#FFD54F" android:textSize="15sp" android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+                        <TextView android:id="@+id/posText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="EPSG:25832 --" android:textColor="@color/text" android:textSize="12sp" android:fontFamily="monospace" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Acquisizione combinata" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Configura GPS/RTK nella scheda GPS e il sonar nella scheda Sonar. Qui puoi avviare il log e usare le connessioni già impostate." android:textColor="@color/muted" android:textSize="12sp" />
+                        <Button android:id="@+id/bathyConnectAllButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Connetti Sonar + GPS + RTK" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+                            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Offset antenna→trasduttore (m)" android:textColor="@color/text" android:textSize="13sp" />
+                            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="120dp" android:layout_height="wrap_content">
+                                <com.google.android.material.textfield.TextInputEditText android:id="@+id/offsetEditText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0.000" android:inputType="numberDecimal|numberSigned" android:singleLine="true" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </LinearLayout>
+                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/onlyRtkSwitch" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Registra solo con fix RTK (4/5)" android:textColor="@color/text" />
+                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/keepScreenSwitch" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mantieni schermo acceso" android:textColor="@color/text" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                            <Button android:id="@+id/logButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Avvia log" />
+                            <Button android:id="@+id/markButton" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Marca evento" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/logInfoText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Log fermo" android:textColor="@color/muted" android:textSize="12sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- LOG -->
+        <ScrollView
+            android:id="@+id/pageLog"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:fillViewport="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                            <TextView style="@style/SectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Console grezza" />
+                            <TextView android:id="@+id/lineText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textColor="@color/muted" android:textSize="11sp" />
+                        </LinearLayout>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sonar" android:textColor="@color/muted" android:textSize="11sp" />
+                        <TextView android:id="@+id/sonarRawText" android:layout_width="match_parent" android:layout_height="160dp" android:background="@drawable/bg_console" android:padding="8dp" android:fontFamily="monospace" android:textColor="@color/console_sonar" android:textSize="11sp" android:scrollbars="vertical" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="GPS / NMEA" android:textColor="@color/muted" android:textSize="11sp" />
+                        <TextView android:id="@+id/gpsRawText" android:layout_width="match_parent" android:layout_height="190dp" android:background="@drawable/bg_console" android:padding="8dp" android:fontFamily="monospace" android:textColor="@color/console_nmea" android:textSize="11sp" android:scrollbars="vertical" />
+                        <Button android:id="@+id/clearButton" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Pulisci console e grafico sonar" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- EXPORT -->
+        <ScrollView
+            android:id="@+id/pageExport"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:fillViewport="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+                <com.google.android.material.card.MaterialCardView style="@style/Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView style="@style/SectionTitle" android:text="Esporta CSV" />
+                        <TextView android:id="@+id/exportInfoText" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_console" android:padding="10dp" android:text="Nessun CSV trovato" android:textColor="@color/text" android:textSize="13sp" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Il CSV include raw sonar, raw NMEA, WGS84, EPSG:25832, quota ellissoidica e quota fondale provvisoria." android:textColor="@color/muted" android:textSize="12sp" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">
+                            <Button android:id="@+id/exportShareButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:text="Condividi CSV" />
+                            <Button android:id="@+id/exportRefreshButton" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Aggiorna" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- Navigazione principale: 5 sezioni fisse, compatte, senza scroll orizzontale -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        app:itemIconTint="@color/bottom_nav_selector"
+        app:itemTextColor="@color/bottom_nav_selector"
+        app:itemRippleColor="@color/surface2"
+        app:itemHorizontalTranslationEnabled="false"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
+</LinearLayout>

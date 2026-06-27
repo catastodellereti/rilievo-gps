@@ -1,0 +1,70 @@
+[
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\color_bottom_nav_selector.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\color\\bottom_nav_selector.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\drawable_ic_arrow_back.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\drawable\\ic_arrow_back.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\drawable_ic_nav_log.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\drawable\\ic_nav_log.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\menu_main_menu.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\menu\\main_menu.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\xml_file_paths.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\xml\\file_paths.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\drawable_ic_nav_bathy.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\drawable\\ic_nav_bathy.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\drawable_bg_console.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\drawable\\bg_console.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\drawable_bg_hud_inner.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\drawable\\bg_hud_inner.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\drawable_ic_nav_gps.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\drawable\\ic_nav_gps.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\layout_activity_point_capture.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\layout\\activity_point_capture.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\drawable_bg_chip.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\drawable\\bg_chip.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\drawable_ic_nav_export.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\drawable\\ic_nav_export.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\drawable_ic_nav_sonar.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\drawable\\ic_nav_sonar.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\drawable_bg_bottom_nav.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\drawable\\bg_bottom_nav.xml"
+    },
+    {
+        "merged": "it.videoispezioni.sonarmitebtx.app-debug-31:/layout_activity_main.xml.flat",
+        "source": "it.videoispezioni.sonarmitebtx.app-main-33:/layout/activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-debug-31:\\menu_bottom_nav_menu.xml.flat",
+        "source": "C:\\Users\\Andrea\\.gradle\\daemon\\9.4.1\\it.videoispezioni.sonarmitebtx.app-main-33:\\menu\\bottom_nav_menu.xml"
+    }
+]

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_gps"
+        android:icon="@drawable/ic_nav_gps"
+        android:title="GPS" />
+    <item
+        android:id="@+id/nav_sonar"
+        android:icon="@drawable/ic_nav_sonar"
+        android:title="Sonar" />
+    <item
+        android:id="@+id/nav_bathy"
+        android:icon="@drawable/ic_nav_bathy"
+        android:title="Batim." />
+    <item
+        android:id="@+id/nav_log"
+        android:icon="@drawable/ic_nav_log"
+        android:title="LOG" />
+    <item
+        android:id="@+id/nav_export"
+        android:icon="@drawable/ic_nav_export"
+        android:title="Export" />
+</menu>

@@ -1,0 +1,218 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="it.videoispezioni.sonarmitebtx"
+4    android:versionCode="9"
+5    android:versionName="0.7.1" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="23"
+8-->INJECTED
+9        android:targetSdkVersion="35" />
+9-->INJECTED
+10
+11    <uses-feature
+11-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:4:5-87
+12        android:name="android.hardware.bluetooth"
+12-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:4:19-60
+13        android:required="true" />
+13-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:4:61-84
+14
+15    <uses-permission android:name="android.permission.INTERNET" />
+15-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:6:5-67
+15-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:6:22-64
+16    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+16-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:7:5-79
+16-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:7:22-76
+17
+18    <!-- Android 11 e precedenti -->
+19    <uses-permission
+19-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:10:5-95
+20        android:name="android.permission.BLUETOOTH"
+20-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:10:22-65
+21        android:maxSdkVersion="30" />
+21-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:10:66-92
+22    <uses-permission
+22-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:11:5-101
+23        android:name="android.permission.BLUETOOTH_ADMIN"
+23-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:11:22-71
+24        android:maxSdkVersion="30" />
+24-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:11:72-98
+25
+26    <!--
+27         Android 12+ : CONNECT per parlare con dispositivi associati,
+28         SCAN richiesto anche solo per cancelDiscovery(). neverForLocation: non usiamo
+29         la scansione BT per dedurre la posizione fisica.
+30    -->
+31    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+31-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:16:5-76
+31-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:16:22-73
+32    <uses-permission
+32-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:17:5-19:58
+33        android:name="android.permission.BLUETOOTH_SCAN"
+33-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:18:9-57
+34        android:usesPermissionFlags="neverForLocation" />
+34-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:19:9-55
+35
+36    <!-- Notifica del foreground service per tenere viva l'acquisizione -->
+37    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+37-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:22:5-77
+37-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:22:22-74
+38    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+38-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:23:5-77
+38-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:23:22-74
+39    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+39-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:24:5-94
+39-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:24:22-91
+40    <uses-permission android:name="android.permission.WAKE_LOCK" />
+40-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:25:5-68
+40-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:25:22-65
+41
+42    <permission
+42-->[androidx.core:core:1.13.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\7dd9cfb42f1132f974896a4c11b93e49\transformed\core-1.13.0\AndroidManifest.xml:22:5-24:47
+43        android:name="it.videoispezioni.sonarmitebtx.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+43-->[androidx.core:core:1.13.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\7dd9cfb42f1132f974896a4c11b93e49\transformed\core-1.13.0\AndroidManifest.xml:23:9-81
+44        android:protectionLevel="signature" />
+44-->[androidx.core:core:1.13.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\7dd9cfb42f1132f974896a4c11b93e49\transformed\core-1.13.0\AndroidManifest.xml:24:9-44
+45
+46    <uses-permission android:name="it.videoispezioni.sonarmitebtx.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+46-->[androidx.core:core:1.13.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\7dd9cfb42f1132f974896a4c11b93e49\transformed\core-1.13.0\AndroidManifest.xml:26:5-97
+46-->[androidx.core:core:1.13.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\7dd9cfb42f1132f974896a4c11b93e49\transformed\core-1.13.0\AndroidManifest.xml:26:22-94
+47
+48    <application
+48-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:27:5-62:19
+49        android:allowBackup="true"
+49-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:28:9-35
+50        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+50-->[androidx.core:core:1.13.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\7dd9cfb42f1132f974896a4c11b93e49\transformed\core-1.13.0\AndroidManifest.xml:28:18-86
+51        android:debuggable="true"
+52        android:extractNativeLibs="false"
+52-->INJECTED
+53        android:label="@string/app_name"
+53-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:29:9-41
+54        android:theme="@style/AppTheme"
+54-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:30:9-40
+55        android:usesCleartextTraffic="true" >
+55-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:31:9-44
+56        <activity
+56-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:33:9-41:20
+57            android:name="it.videoispezioni.sonarmitebtx.MainActivity"
+57-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:34:13-41
+58            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+58-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:36:13-87
+59            android:exported="true" >
+59-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:35:13-36
+60            <intent-filter>
+60-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:37:13-40:29
+61                <action android:name="android.intent.action.MAIN" />
+61-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:38:17-69
+61-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:38:25-66
+62
+63                <category android:name="android.intent.category.LAUNCHER" />
+63-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:39:17-77
+63-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:39:27-74
+64            </intent-filter>
+65        </activity>
+66        <activity
+66-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:43:9-46:90
+67            android:name="it.videoispezioni.sonarmitebtx.ui.PointCaptureActivity"
+67-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:44:13-52
+68            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+68-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:46:13-87
+69            android:exported="false" />
+69-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:45:13-37
+70
+71        <service
+71-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:48:9-51:63
+72            android:name="it.videoispezioni.sonarmitebtx.SurveyForegroundService"
+72-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:49:13-52
+73            android:exported="false"
+73-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:50:13-37
+74            android:foregroundServiceType="connectedDevice" />
+74-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:51:13-60
+75
+76        <provider
+76-->INJECTED
+77            android:name="androidx.core.content.FileProvider"
+77-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:54:13-62
+78            android:authorities="it.videoispezioni.sonarmitebtx.fileprovider"
+78-->INJECTED
+79            android:exported="false"
+79-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:56:13-37
+80            android:grantUriPermissions="true" >
+80-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:57:13-47
+81            <meta-data
+81-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:58:13-60:54
+82                android:name="android.support.FILE_PROVIDER_PATHS"
+82-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:59:17-67
+83                android:resource="@xml/file_paths" />
+83-->C:\Users\Andrea\git\rilievo-gps\app\src\main\AndroidManifest.xml:60:17-51
+84        </provider>
+85        <provider
+85-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\afeb0d2e6d2188d9e5457d5855300500\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+86            android:name="androidx.startup.InitializationProvider"
+86-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\afeb0d2e6d2188d9e5457d5855300500\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+87            android:authorities="it.videoispezioni.sonarmitebtx.androidx-startup"
+87-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\afeb0d2e6d2188d9e5457d5855300500\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+88            android:exported="false" >
+88-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\afeb0d2e6d2188d9e5457d5855300500\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+89            <meta-data
+89-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\afeb0d2e6d2188d9e5457d5855300500\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+90                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+90-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\afeb0d2e6d2188d9e5457d5855300500\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+91                android:value="androidx.startup" />
+91-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\afeb0d2e6d2188d9e5457d5855300500\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+92            <meta-data
+92-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\e96d67b234a626bb62824fe168d759e5\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+93                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+93-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\e96d67b234a626bb62824fe168d759e5\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+94                android:value="androidx.startup" />
+94-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\e96d67b234a626bb62824fe168d759e5\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+95            <meta-data
+95-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+96                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+97                android:value="androidx.startup" />
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+98        </provider>
+99
+100        <receiver
+100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+101            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+101-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+102            android:directBootAware="false"
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+103            android:enabled="true"
+103-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+104            android:exported="true"
+104-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+105            android:permission="android.permission.DUMP" >
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+106            <intent-filter>
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+107                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+108            </intent-filter>
+109            <intent-filter>
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+110                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+110-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+110-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+111            </intent-filter>
+112            <intent-filter>
+112-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+113                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+114            </intent-filter>
+115            <intent-filter>
+115-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+116                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+116-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+116-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Andrea\.gradle\caches\9.4.1\transforms\0d7a1c530f648707d6b0733aa26e4b52\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+117            </intent-filter>
+118        </receiver>
+119    </application>
+120
+121</manifest>

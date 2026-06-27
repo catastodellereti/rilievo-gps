@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0D1117</color>
+    <color name="surface">#161B22</color>
+    <color name="surface2">#21262D</color>
+    <color name="outline">#30363D</color>
+    <color name="text">#E6EDF3</color>
+    <color name="muted">#8B98A5</color>
+
+    <color name="accent">#38BDF8</color>
+    <color name="accent_dark">#0EA5E9</color>
+    <color name="on_accent">#06121A</color>
+
+    <color name="fix_fixed">#22C55E</color>
+    <color name="fix_float">#F59E0B</color>
+    <color name="fix_dgps">#3B82F6</color>
+    <color name="fix_auto">#F97316</color>
+    <color name="fix_none">#6B7280</color>
+    <color name="bad">#EF4444</color>
+
+    <color name="depth">#34D399</color>
+    <color name="black">#000000</color>
+    <color name="chip_text">#0B0F14</color>
+    <color name="console_sonar">#3DDC84</color>
+    <color name="console_nmea">#56D4DD</color>
+</resources>
