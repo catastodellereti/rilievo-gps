@@ -1,4 +1,4 @@
-#Fri Jun 26 12:34:56 CEST 2026
+#Sat Jun 27 13:44:46 CEST 2026
 base.0=C\:\\Users\\Andrea\\git\\rilievo-gps\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=C\:\\Users\\Andrea\\git\\rilievo-gps\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
 base.2=C\:\\Users\\Andrea\\git\\rilievo-gps\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\10\\classes.dex

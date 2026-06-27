@@ -8,13 +8,14 @@ public class SurveyPoint {
 
     public double easting;
     public double northing;
-    public Double elevation;      // quota ellissoidica h = H + N, se disponibile
+    public Double elevation;      // quota ellissoidica h = H + N (RTK da rover, affinata IBSS)
 
-    public double latitude;       // grezza
-    public double longitude;      // grezza
+    public double latitude;       // WGS84 grezzo
+    public double longitude;      // WGS84 grezzo
 
     public Integer fixQuality;
     public Integer satellites;
+    public Double hdop;
     public Double sigmaH;         // errore orizzontale (GST)
     public Double sigmaV;         // errore in quota (GST)
 
@@ -25,4 +26,5 @@ public class SurveyPoint {
 
     public String utc;
     public long timestampMs;
+    public String rawGga;         // sentenza GGA grezza per verifica
 }

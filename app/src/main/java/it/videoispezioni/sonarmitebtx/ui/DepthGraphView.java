@@ -31,6 +31,17 @@ public class DepthGraphView extends View {
     private final Paint markerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dimPaint = new Paint();
 
+    // Statistiche sessione (aggiornate ad ogni ping, anche quando congelato)
+    private float minDepthSeen = Float.MAX_VALUE;
+    private float maxDepthSeen = 0f;
+    private double sumDepth = 0;
+    private int countDepth = 0;
+
+    // Stato "congelato": il trace si ferma, le stats continuano
+    private boolean frozen = false;
+    private final Paint frozenOverlayPaint = new Paint();
+    private final Paint frozenLabelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
     public DepthGraphView(Context c) { super(c); init(); }
     public DepthGraphView(Context c, AttributeSet a) { super(c, a); init(); }
     public DepthGraphView(Context c, AttributeSet a, int s) { super(c, a, s); init(); }
@@ -52,22 +63,41 @@ public class DepthGraphView extends View {
         markerPaint.setStyle(Paint.Style.STROKE);
 
         dimPaint.setColor(Color.argb(150, 13, 17, 23));
+
+        frozenOverlayPaint.setColor(Color.argb(120, 30, 60, 140));
+        frozenLabelPaint.setColor(Color.rgb(147, 197, 253));
+        frozenLabelPaint.setTextSize(38f);
+        frozenLabelPaint.setTextAlign(Paint.Align.CENTER);
+        frozenLabelPaint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
     }
 
     public void setStale(boolean s) {
         if (s != stale) { stale = s; invalidate(); }
     }
 
+    public void setFrozen(boolean f) {
+        if (f != frozen) { frozen = f; invalidate(); }
+    }
+    public boolean isFrozen() { return frozen; }
+
+    public boolean hasStats() { return countDepth > 0; }
+    public float getMinDepth()  { return countDepth > 0 ? minDepthSeen : Float.NaN; }
+    public float getMaxDepth()  { return countDepth > 0 ? maxDepthSeen : Float.NaN; }
+    public float getMeanDepth() { return countDepth > 0 ? (float)(sumDepth / countDepth) : Float.NaN; }
+
     public void addDepth(double depthMeters) {
         float v = (float) depthMeters;
         if (Float.isNaN(v) || Float.isInfinite(v) || v < 0) return;
+        // Statistiche: sempre aggiornate, anche quando congelato
+        if (v < minDepthSeen) minDepthSeen = v;
+        if (v > maxDepthSeen) maxDepthSeen = v;
+        sumDepth += v;
+        countDepth++;
+        if (frozen) return; // display bloccato
         currentDepth = v;
         points.add(v);
         if (points.size() > MAX_POINTS) points.remove(0);
-        // auto-range: scala a un valore "tondo" sopra il massimo osservato
-        if (v > maxDepthMeters * 0.92f) {
-            maxDepthMeters = niceCeil(v * 1.15f);
-        }
+        if (v > maxDepthMeters * 0.92f) maxDepthMeters = niceCeil(v * 1.15f);
         invalidate();
     }
 
@@ -75,6 +105,11 @@ public class DepthGraphView extends View {
         points.clear();
         currentDepth = null;
         maxDepthMeters = 5.0f;
+        minDepthSeen = Float.MAX_VALUE;
+        maxDepthSeen = 0f;
+        sumDepth = 0;
+        countDepth = 0;
+        frozen = false;
         invalidate();
     }
 
@@ -104,6 +139,10 @@ public class DepthGraphView extends View {
         drawMarker(canvas, left, right, top, chartH);
 
         if (stale) canvas.drawRect(0, 0, w, h, dimPaint);
+        if (frozen) {
+            canvas.drawRect(0, 0, w, h, frozenOverlayPaint);
+            canvas.drawText("CONGELATO", w / 2f, h / 2f + frozenLabelPaint.getTextSize() / 3f, frozenLabelPaint);
+        }
     }
 
     private void drawBands(Canvas canvas, int left, int top, int chartW, int chartH) {

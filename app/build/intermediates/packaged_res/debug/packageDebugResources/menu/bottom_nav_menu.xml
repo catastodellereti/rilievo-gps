@@ -13,10 +13,6 @@
         android:icon="@drawable/ic_nav_bathy"
         android:title="Batim." />
     <item
-        android:id="@+id/nav_log"
-        android:icon="@drawable/ic_nav_log"
-        android:title="LOG" />
-    <item
         android:id="@+id/nav_export"
         android:icon="@drawable/ic_nav_export"
         android:title="Export" />

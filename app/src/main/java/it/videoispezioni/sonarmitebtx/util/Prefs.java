@@ -29,4 +29,8 @@ public class Prefs {
     public static final String KEEP_SCREEN = "keep_screen_on";
     public static final String SONAR_MAC = "sonar_mac";
     public static final String GPS_MAC = "gps_mac";
+    public static final String ANTENNA_HEIGHT     = "antenna_height";
+    public static final String BATHY_TRIG_MODE   = "bathy_trig_mode"; // "dist" | "time"
+    public static final String BATHY_TRIG_VAL    = "bathy_trig_val";
+    public static final String SONAR_REC_INTERVAL = "sonar_rec_interval";
 }

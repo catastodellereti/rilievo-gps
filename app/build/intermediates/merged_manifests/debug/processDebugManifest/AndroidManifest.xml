@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="it.videoispezioni.sonarmitebtx"
-    android:versionCode="9"
-    android:versionName="0.7.1" >
+    android:versionCode="10"
+    android:versionName="0.8" >
 
     <uses-sdk
         android:minSdkVersion="23"
@@ -39,6 +39,24 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <supports-screens
+        android:anyDensity="true"
+        android:largeScreens="true"
+        android:normalScreens="true" />
+
+    <uses-feature
+        android:name="android.hardware.location.network"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" />
+
     <permission
         android:name="it.videoispezioni.sonarmitebtx.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
@@ -51,10 +69,11 @@
         android:debuggable="true"
         android:extractNativeLibs="false"
         android:label="@string/app_name"
+        android:testOnly="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true" >
         <activity
-            android:name="it.videoispezioni.sonarmitebtx.MainActivity"
+            android:name="it.videoispezioni.sonarmitebtx.ProjectListActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:exported="true" >
             <intent-filter>
@@ -63,6 +82,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name="it.videoispezioni.sonarmitebtx.WorkOrderListActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name="it.videoispezioni.sonarmitebtx.MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:exported="false" />
         <activity
             android:name="it.videoispezioni.sonarmitebtx.ui.PointCaptureActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"

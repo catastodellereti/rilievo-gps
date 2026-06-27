@@ -289,10 +289,12 @@ public class MapPlotView extends View {
 
     private Bounds autoBounds() {
         Bounds b = rawPointBounds();
-        double spanE = Math.max(1.0, b.maxE - b.minE);
-        double spanN = Math.max(1.0, b.maxN - b.minN);
-        double padE = Math.max(0.5, spanE * 0.12);
-        double padN = Math.max(0.5, spanN * 0.12);
+        // Span minimo 5 m: punti RTK molto vicini restano distinguibili allo zoom di default;
+        // l'utente può fare pinch-to-zoom per vederli separati.
+        double spanE = Math.max(5.0, b.maxE - b.minE);
+        double spanN = Math.max(5.0, b.maxN - b.minN);
+        double padE = Math.max(1.0, spanE * 0.15);
+        double padN = Math.max(1.0, spanN * 0.15);
         b.minE -= padE;
         b.maxE += padE;
         b.minN -= padN;

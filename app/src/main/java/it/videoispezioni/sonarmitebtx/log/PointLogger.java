@@ -6,6 +6,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 import java.util.concurrent.ExecutorService;
@@ -29,8 +30,10 @@ public class PointLogger {
     private ErrorListener errorListener;
 
     private static final String HEADER =
-            "id,nome,epsg,est,nord,quota_ellipsoid,lat,lon,fix_quality,satelliti,"
-          + "sigma_h_m,sigma_v_m,epoche,sd_est_m,sd_nord_m,sd_quota_m,utc,iso_utc";
+            "id,nome,epsg,est_m,nord_m,quota_ellipsoid_m,lat_wgs84,lon_wgs84,"
+          + "fix_quality,fix_testo,satelliti,hdop,"
+          + "sigma_h_m,sigma_v_m,epoche,sd_est_m,sd_nord_m,sd_quota_m,"
+          + "utc,iso_utc,raw_gga";
 
     public void setErrorListener(ErrorListener l) { this.errorListener = l; }
     public File getFile() { return file; }
@@ -64,6 +67,26 @@ public class PointLogger {
         });
     }
 
+    /** Riscrive l'intero file riassegnando gli id — usato per rinomina/elimina. */
+    public void rewriteAll(List<SurveyPoint> points) {
+        if (file == null) return;
+        final List<SurveyPoint> copy = new java.util.ArrayList<>(points);
+        io.execute(() -> {
+            try {
+                if (writer != null) { writer.flush(); writer.close(); writer = null; }
+                BufferedWriter w = new BufferedWriter(new FileWriter(file, false));
+                w.write(HEADER); w.newLine();
+                int id = 0;
+                for (SurveyPoint p : copy) { p.id = ++id; w.write(row(p)); w.newLine(); }
+                w.flush(); w.close();
+                writer = new BufferedWriter(new FileWriter(file, true));
+                seq = id;
+            } catch (IOException e) {
+                if (errorListener != null) errorListener.onError(e.getMessage());
+            }
+        });
+    }
+
     public synchronized void stop() {
         io.execute(() -> {
             try { if (writer != null) { writer.flush(); writer.close(); } }
@@ -83,7 +106,9 @@ public class PointLogger {
         b.append(f(p.latitude, 8)).append(',');
         b.append(f(p.longitude, 8)).append(',');
         b.append(p.fixQuality != null ? p.fixQuality : "").append(',');
+        b.append(csv(fixText(p.fixQuality))).append(',');
         b.append(p.satellites != null ? p.satellites : "").append(',');
+        b.append(p.hdop != null ? f(p.hdop, 2) : "").append(',');
         b.append(p.sigmaH != null ? f(p.sigmaH, 3) : "").append(',');
         b.append(p.sigmaV != null ? f(p.sigmaV, 3) : "").append(',');
         b.append(p.epochs).append(',');
@@ -91,8 +116,20 @@ public class PointLogger {
         b.append(p.sdNorthing != null ? f(p.sdNorthing, 3) : "").append(',');
         b.append(p.sdElevation != null ? f(p.sdElevation, 3) : "").append(',');
         b.append(csv(p.utc)).append(',');
-        b.append(stamp("yyyy-MM-dd'T'HH:mm:ss'Z'", p.timestampMs));
+        b.append(stamp("yyyy-MM-dd'T'HH:mm:ss'Z'", p.timestampMs)).append(',');
+        b.append(csv(p.rawGga));
         return b.toString();
+    }
+
+    private static String fixText(Integer q) {
+        if (q == null) return "";
+        switch (q) {
+            case 1: return "Autonomo";
+            case 2: return "DGPS";
+            case 4: return "RTK Fix";
+            case 5: return "RTK Float";
+            default: return "Q=" + q;
+        }
     }
 
     private static String f(double v, int dec) {
